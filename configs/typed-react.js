@@ -1,18 +1,14 @@
-import react from 'eslint-plugin-react';
+import { configs as tsConfigs } from 'typescript-eslint';
+import { TS_FILES } from '../globs.js';
 import rules from '../rules/typed-react.js';
+import reactConfig from './react.js';
 
 export default [
+  ...reactConfig,
   {
-    plugins: {
-      react,
-    },
-    languageOptions: {
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
+    name: 'fullhaus/typed-react/rules',
+    files: TS_FILES,
+    plugins: tsConfigs.base.plugins,
     rules: rules,
   },
 ];

@@ -1,11 +1,14 @@
-import baseReactRules from '../rules/react.js';
+import baseReactRules from './react.js';
 
 export default {
   ...baseReactRules,
 
+  // Type-aware rules
+  '@eslint-react/no-leaked-conditional-rendering': 'error',
+
   // Overrides
   '@typescript-eslint/no-misused-promises': [
-    2,
+    'error',
     {
       'checksVoidReturn': {
         'attributes': false,

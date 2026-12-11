@@ -1,27 +1,27 @@
 export default {
-  // eslint react rules https://github.com/jsx-eslint/eslint-plugin-react?tab=readme-ov-file#list-of-supported-rules
-  'react/boolean-prop-naming': ['error'],
-  'react/button-has-type': 'error',
-  'react/function-component-definition': [
-    'error',
-    { namedComponents: 'function-declaration' },
-  ],
-  'react/hook-use-state': ['error'],
-  'react/jsx-boolean-value': ['error', 'never'],
-  'react/jsx-closing-bracket-location': 'error',
-  'react/jsx-closing-tag-location': 'error',
-  'react/jsx-curly-brace-presence': [
+  // ESLint React rules - https://eslint-react.xyz/docs/rules/overview
+  '@eslint-react/dom-no-dangerously-set-innerhtml': 'error',
+  '@eslint-react/dom-no-missing-button-type': 'error',
+  '@eslint-react/dom-no-script-url': 'error',
+  '@eslint-react/dom-no-void-elements-with-children': 'error',
+  '@eslint-react/jsx-no-namespace': 'error',
+  '@eslint-react/jsx-no-useless-fragment': 'error',
+  '@eslint-react/no-nested-component-definitions': 'error',
+  '@eslint-react/no-unstable-context-value': 'error',
+  '@eslint-react/use-state': 'error',
+
+  // ESLint Stylistic JSX rules - https://eslint.style/rules
+  '@stylistic/jsx-closing-bracket-location': 'error',
+  '@stylistic/jsx-closing-tag-location': 'error',
+  '@stylistic/jsx-curly-brace-presence': [
     'error',
     { props: 'never' },
   ],
-  'react/jsx-curly-newline': 'error',
-  'react/jsx-no-constructed-context-values': 'error',
-  'react/jsx-no-leaked-render': 'error',
-  'react/jsx-no-script-url': 'error',
-  'react/jsx-no-useless-fragment': 'error',
-  'react/jsx-pascal-case': 'error',
-  'react/jsx-props-no-spread-multi': 'error',
-  'react/jsx-tag-spacing': [
+  '@stylistic/jsx-curly-newline': 'error',
+  '@stylistic/jsx-pascal-case': 'error',
+  '@stylistic/jsx-self-closing-comp': 'error',
+  '@stylistic/jsx-shorthand-boolean': 'error',
+  '@stylistic/jsx-tag-spacing': [
     'error',
     {
       beforeSelfClosing: 'always',
@@ -29,11 +29,5 @@ export default {
       beforeClosing: 'never',
     },
   ],
-  'react/jsx-wrap-multilines': 'error',
-  'react/no-danger': 'error',
-  'react/no-namespace': 'error',
-  'react/no-unstable-nested-components': 'error',
-  'react/react-in-jsx-scope': 'off',
-  'react/self-closing-comp': 'error',
-  'react/void-dom-elements-no-children': 'error',
+  '@stylistic/jsx-wrap-multilines': 'error',
 };
