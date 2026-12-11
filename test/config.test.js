@@ -110,6 +110,27 @@ describe('rules are active', () => {
     assert.ok(ruleIds.some((ruleId) => ruleId?.endsWith('/order')), ruleIds.join(', '));
   });
 
+  it('allows separate type and value imports from the same module', async () => {
+    const code = "import { createUser } from './types';\nimport type { User } from './types';\n\nexport { createUser, type User };\n";
+    const ruleIds = await ruleIdsFor(code, 'sample.ts');
+
+    assert.ok(!ruleIds.includes('no-duplicate-imports'), ruleIds.join(', '));
+    assert.ok(!ruleIds.includes('import-x/no-duplicates'), ruleIds.join(', '));
+  });
+
+  it('reports duplicate value imports', async () => {
+    const code = "import { a } from 'external';\nimport { b } from 'external';\n\nexport { a, b };\n";
+    const ruleIds = await ruleIdsFor(code, 'inline.js');
+
+    assert.ok(ruleIds.includes('import-x/no-duplicates'), ruleIds.join(', '));
+  });
+
+  it('reports list style violations', async () => {
+    const ruleIds = await ruleIdsFor('export const value = {a: 1};\nexport const list = [ 1 ];\n', 'inline.js');
+
+    assert.equal(ruleIds.filter((ruleId) => ruleId === '@stylistic/list-style').length, 4, ruleIds.join(', '));
+  });
+
   it('reports typescript rules on TS files', async () => {
     const ruleIds = await ruleIdsFor('export function getValue() {\n  return 1;\n}\n', 'sample.ts');
 
