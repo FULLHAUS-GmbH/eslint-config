@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { ESLint } from 'eslint';
+import fhEslint from '../index.js';
+
+const fixturesDir = path.join(import.meta.dirname, 'fixtures');
+const { configs } = fhEslint;
+
+const JS_FIXTURES = ['sample.js', 'sample.mjs', 'sample.cjs'];
+const TS_FIXTURES = ['sample.ts'];
+const JSX_FIXTURES = ['component.jsx'];
+const TSX_FIXTURES = ['component.tsx'];
+
+/**
+ * The block consumers are expected to add after the presets for type-aware linting.
+ */
+const userTsBlock = {
+  languageOptions: {
+    parserOptions: {
+      tsconfigRootDir: fixturesDir,
+    },
+  },
+};
+
+function createEslint(config) {
+  return new ESLint({
+    cwd: fixturesDir,
+    overrideConfigFile: true,
+    overrideConfig: config,
+  });
+}
+
+function formatMessage({ ruleId, line, column, message }) {
+  return `${ruleId ?? 'fatal'} (${line}:${column}): ${message}`;
+}
+
+/**
+ * Every preset combination must lint the (clean) fixtures without any message.
+ */
+const presetCases = [
+  {
+    name: 'default',
+    config: [...configs.default],
+    files: [...JS_FIXTURES, ...TS_FIXTURES],
+  },
+  {
+    name: 'default + reactConfig',
+    config: [...configs.default, ...configs.reactConfig],
+    files: [...JS_FIXTURES, ...TS_FIXTURES, ...JSX_FIXTURES, ...TSX_FIXTURES],
+  },
+  {
+    name: 'default + typedReactConfig',
+    config: [...configs.default, ...configs.typedReactConfig],
+    files: [...JS_FIXTURES, ...TS_FIXTURES, ...JSX_FIXTURES, ...TSX_FIXTURES],
+  },
+  { name: 'baseConfig', config: [...configs.baseConfig], files: JS_FIXTURES },
+  { name: 'commentsConfig', config: [...configs.commentsConfig], files: JS_FIXTURES },
+  { name: 'stylisticConfig', config: [...configs.stylisticConfig], files: JS_FIXTURES },
+  { name: 'unicornConfig', config: [...configs.unicornConfig], files: JS_FIXTURES },
+  { name: 'importConfig', config: [...configs.importConfig], files: JS_FIXTURES },
+  {
+    name: 'typescriptConfig',
+    config: [...configs.typescriptConfig],
+    files: [...JS_FIXTURES, ...TS_FIXTURES],
+  },
+  {
+    name: 'reactConfig',
+    config: [...configs.reactConfig],
+    files: [...JS_FIXTURES, ...JSX_FIXTURES],
+  },
+];
+
+describe('presets lint clean fixtures without messages', () => {
+  for (const { name, config, files } of presetCases) {
+    describe(name, () => {
+      const eslint = createEslint([...config, userTsBlock]);
+
+      for (const file of files) {
+        it(file, async () => {
+          const [result] = await eslint.lintFiles([file]);
+
+          assert.deepEqual(result.messages.map(formatMessage), []);
+        });
+      }
+    });
+  }
+});
+
+describe('rules are active', () => {
+  const eslint = createEslint([...configs.default, userTsBlock]);
+
+  async function ruleIdsFor(code, file) {
+    const [result] = await eslint.lintText(code, { filePath: path.join(fixturesDir, file) });
+
+    return result.messages.map(({ ruleId }) => ruleId);
+  }
+
+  it('reports stylistic violations', async () => {
+    const ruleIds = await ruleIdsFor('const value = "x"\n\nexport { value };\n', 'inline.js');
+
+    assert.ok(ruleIds.includes('@stylistic/quotes'), ruleIds.join(', '));
+    assert.ok(ruleIds.includes('@stylistic/semi'), ruleIds.join(', '));
+  });
+
+  it('reports import order violations', async () => {
+    const code = "import local from './local.js';\nimport external from 'external';\n\nexport { local, external };\n";
+    const ruleIds = await ruleIdsFor(code, 'inline.js');
+
+    assert.ok(ruleIds.some((ruleId) => ruleId?.endsWith('/order')), ruleIds.join(', '));
+  });
+
+  it('reports typescript rules on TS files', async () => {
+    const ruleIds = await ruleIdsFor('export function getValue() {\n  return 1;\n}\n', 'sample.ts');
+
+    assert.ok(ruleIds.includes('@typescript-eslint/explicit-function-return-type'), ruleIds.join(', '));
+  });
+});
+
+describe('typescript parser options', () => {
+  it('keeps a user-supplied tsconfigRootDir regardless of block order', async () => {
+    const userDir = path.join(fixturesDir, 'user-root');
+    const eslint = createEslint([
+      {
+        languageOptions: {
+          parserOptions: {
+            tsconfigRootDir: userDir,
+          },
+        },
+      },
+      ...configs.default,
+    ]);
+    const config = await eslint.calculateConfigForFile(path.join(fixturesDir, 'sample.ts'));
+
+    assert.equal(config.languageOptions.parserOptions.tsconfigRootDir, userDir);
+  });
+});

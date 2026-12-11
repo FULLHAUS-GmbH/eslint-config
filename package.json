@@ -8,8 +8,9 @@
   "type": "module",
   "scripts": {
     "lint": "eslint",
-    "version": "pnpm run test",
-    "test": "pnpm lint && node index.js"
+    "test": "node --test test/*.test.js",
+    "check": "pnpm lint && pnpm test",
+    "version": "pnpm run check"
   },
   "files": [
     "configs",

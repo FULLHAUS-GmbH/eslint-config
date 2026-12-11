@@ -3,6 +3,9 @@ import fhEslint from './index.js';
 
 /** @type { import('eslint').Linter.Config[] } */
 export default [
+  {
+    ignores: ['test/fixtures/**'],
+  },
   ...fhEslint.configs.baseConfig,
   ...fhEslint.configs.stylisticConfig,
   ...fhEslint.configs.commentsConfig,

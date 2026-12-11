@@ -1,0 +1,7 @@
+import type { User } from './types';
+
+const users: User[] = [];
+
+export function findUser(id: number): User | undefined {
+  return users.find((user) => user.id === id);
+}
