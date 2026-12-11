@@ -117,6 +117,36 @@ describe('rules are active', () => {
   });
 });
 
+describe('react rules are active', () => {
+  async function ruleIdsFor(config, code, file) {
+    const eslint = createEslint([...configs.default, ...config, userTsBlock]);
+    const [result] = await eslint.lintText(code, { filePath: path.join(fixturesDir, file) });
+
+    return result.messages.map(({ ruleId }) => ruleId);
+  }
+
+  it('reports react and JSX style violations in JSX files', async () => {
+    const code = 'export function Submit() {\n  return <button disabled={true}></button>;\n}\n';
+    const ruleIds = await ruleIdsFor(configs.reactConfig, code, 'component.jsx');
+
+    assert.ok(ruleIds.includes('@eslint-react/dom-no-missing-button-type'), ruleIds.join(', '));
+    assert.ok(ruleIds.includes('@stylistic/jsx-shorthand-boolean'), ruleIds.join(', '));
+    assert.ok(ruleIds.includes('@stylistic/jsx-self-closing-comp'), ruleIds.join(', '));
+  });
+
+  it('reports type-aware react violations in TSX files', async () => {
+    const code = [
+      'export function Counter({ count }: { count: number }): JSX.Element {',
+      '  return <div>{count && <span>{count}</span>}</div>;',
+      '}',
+      '',
+    ].join('\n');
+    const ruleIds = await ruleIdsFor(configs.typedReactConfig, code, 'component.tsx');
+
+    assert.ok(ruleIds.includes('@eslint-react/no-leaked-conditional-rendering'), ruleIds.join(', '));
+  });
+});
+
 describe('typescript parser options', () => {
   it('keeps a user-supplied tsconfigRootDir regardless of block order', async () => {
     const userDir = path.join(fixturesDir, 'user-root');
