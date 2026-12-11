@@ -1,13 +1,12 @@
 export default {
-  // ESLint import rules - https://github.com/import-js/eslint-plugin-import?tab=readme-ov-file#rules
-  'import/enforce-node-protocol-usage': ['error', 'always'],
-  'import/first': 'error',
-  'import/newline-after-import': 'error',
-  'import/no-absolute-path': 'error',
-  'import/no-empty-named-blocks': 'error',
-  'import/no-mutable-exports': 'error',
-  'import/no-unresolved': 'off',
-  'import/order': [
+  // eslint-plugin-import-x rules - https://github.com/un-ts/eslint-plugin-import-x?tab=readme-ov-file#rules
+  'import-x/first': 'error',
+  'import-x/newline-after-import': 'error',
+  'import-x/no-absolute-path': 'error',
+  'import-x/no-empty-named-blocks': 'error',
+  'import-x/no-mutable-exports': 'error',
+  'import-x/no-unresolved': 'off',
+  'import-x/order': [
     'error',
     {
       groups: ['builtin', 'external', 'parent', 'sibling', 'index', 'type'],
