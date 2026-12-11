@@ -134,4 +134,19 @@ describe('typescript parser options', () => {
 
     assert.equal(config.languageOptions.parserOptions.tsconfigRootDir, userDir);
   });
+
+  it('allows unscoped @typescript-eslint rule overrides on JS files', async () => {
+    const eslint = createEslint([
+      ...configs.default,
+      userTsBlock,
+      {
+        rules: {
+          '@typescript-eslint/no-explicit-any': 'error',
+        },
+      },
+    ]);
+    const [result] = await eslint.lintFiles(['sample.js']);
+
+    assert.deepEqual(result.messages.map(formatMessage), []);
+  });
 });
