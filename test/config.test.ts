@@ -1,44 +1,25 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { ESLint } from 'eslint';
 import fhEslint from '../src/index.ts';
+import {
+  createEslint,
+  fixturesDir,
+  formatMessage,
+  JS_FIXTURES,
+  JSX_FIXTURES,
+  TS_FIXTURES,
+  TSX_FIXTURES,
+  userTsBlock,
+} from './helpers.ts';
+import type { Linter } from 'eslint';
 
-const fixturesDir = path.join(import.meta.dirname, 'fixtures');
 const { configs } = fhEslint;
-
-const JS_FIXTURES = ['sample.js', 'sample.mjs', 'sample.cjs'];
-const TS_FIXTURES = ['sample.ts'];
-const JSX_FIXTURES = ['component.jsx'];
-const TSX_FIXTURES = ['component.tsx'];
-
-/**
- * The block consumers are expected to add after the presets for type-aware linting.
- */
-const userTsBlock = {
-  languageOptions: {
-    parserOptions: {
-      tsconfigRootDir: fixturesDir,
-    },
-  },
-};
-
-function createEslint(config) {
-  return new ESLint({
-    cwd: fixturesDir,
-    overrideConfigFile: true,
-    overrideConfig: config,
-  });
-}
-
-function formatMessage({ ruleId, line, column, message }) {
-  return `${ruleId ?? 'fatal'} (${line}:${column}): ${message}`;
-}
 
 /**
  * Every preset combination must lint the (clean) fixtures without any message.
  */
-const presetCases = [
+const presetCases: { name: string; config: Linter.Config[]; files: string[] }[] = [
   {
     name: 'default',
     config: [...configs.default],
@@ -90,7 +71,7 @@ describe('presets lint clean fixtures without messages', () => {
 describe('rules are active', () => {
   const eslint = createEslint([...configs.default, userTsBlock]);
 
-  async function ruleIdsFor(code, file) {
+  async function ruleIdsFor(code: string, file: string): Promise<(string | null)[]> {
     const [result] = await eslint.lintText(code, { filePath: path.join(fixturesDir, file) });
 
     return result.messages.map(({ ruleId }) => ruleId);
@@ -139,7 +120,7 @@ describe('rules are active', () => {
 });
 
 describe('react rules are active', () => {
-  async function ruleIdsFor(config, code, file) {
+  async function ruleIdsFor(config: Linter.Config[], code: string, file: string): Promise<(string | null)[]> {
     const eslint = createEslint([...configs.default, ...config, userTsBlock]);
     const [result] = await eslint.lintText(code, { filePath: path.join(fixturesDir, file) });
 
@@ -181,9 +162,10 @@ describe('typescript parser options', () => {
       },
       ...configs.default,
     ]);
-    const config = await eslint.calculateConfigForFile(path.join(fixturesDir, 'sample.ts'));
+    const config = await eslint.calculateConfigForFile(path.join(fixturesDir, 'sample.ts')) as Linter.Config | undefined;
+    const parserOptions = config?.languageOptions?.parserOptions as Linter.ParserOptions | undefined;
 
-    assert.equal(config.languageOptions.parserOptions.tsconfigRootDir, userDir);
+    assert.equal(parserOptions?.tsconfigRootDir, userDir);
   });
 
   it('allows unscoped @typescript-eslint rule overrides on JS files', async () => {

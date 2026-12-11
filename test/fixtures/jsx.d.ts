@@ -2,10 +2,7 @@
 declare global {
   namespace JSX {
     type Element = object;
-
-    interface IntrinsicElements {
-      [name: string]: Record<string, unknown>;
-    }
+    type IntrinsicElements = Record<string, Record<string, unknown>>;
   }
 }
 
