@@ -1,6 +1,7 @@
-import baseReactRules from './react.js';
+import baseReactRules from './react.ts';
+import type { Linter } from 'eslint';
 
-export default {
+const rules: Linter.RulesRecord = {
   ...baseReactRules,
 
   // Type-aware rules
@@ -16,3 +17,5 @@ export default {
     },
   ],
 };
+
+export default rules;

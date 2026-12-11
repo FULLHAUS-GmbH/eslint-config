@@ -1,4 +1,6 @@
-export default {
+import type { Linter } from 'eslint';
+
+const rules: Linter.RulesRecord = {
   // ESLint Stylistic rules - https://eslint.style/rules
   '@stylistic/comma-dangle': ['error', 'always-multiline'],
   '@stylistic/comma-spacing': 'error',
@@ -76,3 +78,5 @@ export default {
     },
   ],
 };
+
+export default rules;

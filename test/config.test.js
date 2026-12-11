@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { ESLint } from 'eslint';
-import fhEslint from '../index.js';
+import fhEslint from '../src/index.ts';
 
 const fixturesDir = path.join(import.meta.dirname, 'fixtures');
 const { configs } = fhEslint;

@@ -2,20 +2,29 @@
   "name": "@fullhaus/eslint-config",
   "version": "0.5.0",
   "description": "Default ESLint configuration for FULLHAUS projects.",
-  "main": "index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "author": "FULLHAUS GmbH <development@fullhaus.de>",
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
     "lint": "eslint",
     "test": "node --test test/*.test.js",
-    "check": "pnpm lint && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "prepack": "pnpm build",
     "version": "pnpm run check"
   },
   "files": [
-    "configs",
-    "rules",
-    "**.d.ts"
+    "dist"
   ],
   "repository": {
     "type": "git",

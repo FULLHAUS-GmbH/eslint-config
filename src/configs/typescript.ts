@@ -1,6 +1,7 @@
-import { configs } from 'typescript-eslint';
-import { TS_FILES } from '../globs.js';
-import tsRules from '../rules/typescript.js';
+import { configs, plugin } from 'typescript-eslint';
+import { TS_FILES } from '../globs.ts';
+import tsRules from '../rules/typescript.ts';
+import type { Linter } from 'eslint';
 
 /**
  * Both presets start with the same base and eslint-recommended entries, deduplicate them by name.
@@ -12,11 +13,13 @@ const presetConfigs = [
   ).values(),
 ];
 
-export default [
+const config: Linter.Config[] = [
   {
     // Registered for every file, so user overrides of `@typescript-eslint/*` rules without `files` don't fail on JS files
     name: 'fullhaus/typescript/plugin',
-    plugins: configs.base.plugins,
+    plugins: {
+      '@typescript-eslint': plugin,
+    },
   },
   ...presetConfigs.map((config) => ({
     ...config,
@@ -38,3 +41,5 @@ export default [
     rules: tsRules,
   },
 ];
+
+export default config;

@@ -1,4 +1,6 @@
-export default {
+import type { Linter } from 'eslint';
+
+const rules: Linter.RulesRecord = {
   // ESLint React rules - https://eslint-react.xyz/docs/rules/overview
   '@eslint-react/dom-no-dangerously-set-innerhtml': 'error',
   '@eslint-react/dom-no-missing-button-type': 'error',
@@ -31,3 +33,5 @@ export default {
   ],
   '@stylistic/jsx-wrap-multilines': 'error',
 };
+
+export default rules;

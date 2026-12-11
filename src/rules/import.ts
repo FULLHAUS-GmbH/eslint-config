@@ -1,4 +1,6 @@
-export default {
+import type { Linter } from 'eslint';
+
+const rules: Linter.RulesRecord = {
   // eslint-plugin-import-x rules - https://github.com/un-ts/eslint-plugin-import-x?tab=readme-ov-file#rules
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
@@ -16,3 +18,5 @@ export default {
     },
   ],
 };
+
+export default rules;

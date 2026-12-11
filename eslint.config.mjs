@@ -1,20 +1,20 @@
 import globals from 'globals';
-import fhEslint from './index.js';
+import fhEslint from './src/index.ts';
 
 /** @type { import('eslint').Linter.Config[] } */
 export default [
   {
-    ignores: ['test/fixtures/**', 'index.d.ts'],
+    ignores: ['dist/**', 'test/fixtures/**'],
   },
-  ...fhEslint.configs.baseConfig,
-  ...fhEslint.configs.stylisticConfig,
-  ...fhEslint.configs.commentsConfig,
-  ...fhEslint.configs.importConfig,
+  ...fhEslint.configs.default,
   {
     languageOptions: {
       ecmaVersion: 'latest',
       globals: {
         ...globals.node,
+      },
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
       },
     },
   },
