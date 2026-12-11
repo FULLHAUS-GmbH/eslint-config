@@ -3,6 +3,7 @@ export default {
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
   'import-x/no-absolute-path': 'error',
+  'import-x/no-duplicates': 'error',
   'import-x/no-empty-named-blocks': 'error',
   'import-x/no-mutable-exports': 'error',
   'import-x/no-unresolved': 'off',

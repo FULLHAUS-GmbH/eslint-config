@@ -8,6 +8,18 @@ export default {
     'error',
     2,
   ],
+  '@stylistic/list-style': [
+    'error',
+    {
+      overrides: {
+        '{}': {
+          singleLine: {
+            spacing: 'always',
+          },
+        },
+      },
+    },
+  ],
   '@stylistic/no-trailing-spaces': 'error',
   '@stylistic/no-multi-spaces': 'error',
   '@stylistic/no-floating-decimal': 'error',
@@ -56,7 +68,8 @@ export default {
   '@stylistic/semi': 'error',
   '@stylistic/space-before-blocks': 'error',
   '@stylistic/space-before-function-paren': [
-    'error', {
+    'error',
+    {
       'anonymous': 'always',
       'named': 'never',
       'asyncArrow': 'always',
