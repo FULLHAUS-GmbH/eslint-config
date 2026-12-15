@@ -149,6 +149,51 @@ describe('react rules are active', () => {
   });
 });
 
+describe('autofix output passes the config', () => {
+  const config = [...configs.default, userTsBlock];
+
+  async function fixAndLint(code: string, file: string): Promise<{ output: string; messages: string[] }> {
+    const filePath = path.join(fixturesDir, file);
+    const [fixed] = await createEslint(config, { fix: true }).lintText(code, { filePath });
+    const output = fixed?.output ?? code;
+    const [result] = await createEslint(config).lintText(output, { filePath });
+
+    return { output, messages: result?.messages.map(formatMessage) ?? [] };
+  }
+
+  it('keeps grouped switch cases valid', async () => {
+    const code = [
+      'export function classify(value: number): string {',
+      '  let result: string;',
+      '',
+      '  switch (value) {',
+      '    case 1:',
+      '    case 2:',
+      "      result = 'low';",
+      '      break;',
+      '    default:',
+      "      result = 'high';",
+      '  }',
+      '',
+      '  return result;',
+      '}',
+      '',
+    ].join('\n');
+    const { output, messages } = await fixAndLint(code, 'sample.ts');
+
+    assert.match(output, /case 1:\n {4}case 2:/u);
+    assert.deepEqual(messages, []);
+  });
+
+  it('keeps fixed type imports valid', async () => {
+    const code = "import { User, createUser } from './types';\n\nexport function make(user: User): User {\n  return createUser(user);\n}\n";
+    const { output, messages } = await fixAndLint(code, 'sample.ts');
+
+    assert.match(output, /import type \{ User \}/u);
+    assert.deepEqual(messages, []);
+  });
+});
+
 describe('typescript parser options', () => {
   it('keeps a user-supplied tsconfigRootDir regardless of block order', async () => {
     const userDir = path.join(fixturesDir, 'user-root');

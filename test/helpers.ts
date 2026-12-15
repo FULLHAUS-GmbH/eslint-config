@@ -20,8 +20,9 @@ export const userTsBlock: Linter.Config = {
   },
 };
 
-export function createEslint(config: Linter.Config[]): ESLint {
+export function createEslint(config: Linter.Config[], options: ESLint.Options = {}): ESLint {
   return new ESLint({
+    ...options,
     cwd: fixturesDir,
     overrideConfigFile: true,
     overrideConfig: config,
