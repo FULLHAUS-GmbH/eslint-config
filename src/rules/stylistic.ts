@@ -1,4 +1,6 @@
-export default {
+import type { Linter } from 'eslint';
+
+const rules: Linter.RulesRecord = {
   // ESLint Stylistic rules - https://eslint.style/rules
   '@stylistic/comma-dangle': ['error', 'always-multiline'],
   '@stylistic/comma-spacing': 'error',
@@ -7,6 +9,18 @@ export default {
   '@stylistic/indent': [
     'error',
     2,
+  ],
+  '@stylistic/list-style': [
+    'error',
+    {
+      overrides: {
+        '{}': {
+          singleLine: {
+            spacing: 'always',
+          },
+        },
+      },
+    },
   ],
   '@stylistic/no-trailing-spaces': 'error',
   '@stylistic/no-multi-spaces': 'error',
@@ -34,7 +48,17 @@ export default {
       ],
     },
     { blankLine: 'always', prev: 'export', next: '*' },
-    { blankLine: 'any', prev: 'export', next: 'export' },
+    {
+      blankLine: 'any',
+      prev: [
+        'case',
+        'export',
+      ],
+      next: [
+        'case',
+        'export',
+      ],
+    },
     {
       blankLine: 'always',
       prev: ['const', 'let', 'var'],
@@ -56,10 +80,13 @@ export default {
   '@stylistic/semi': 'error',
   '@stylistic/space-before-blocks': 'error',
   '@stylistic/space-before-function-paren': [
-    'error', {
+    'error',
+    {
       'anonymous': 'always',
       'named': 'never',
       'asyncArrow': 'always',
     },
   ],
 };
+
+export default rules;

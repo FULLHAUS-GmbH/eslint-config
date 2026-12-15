@@ -1,7 +1,8 @@
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
-import rules from '../rules/unicorn.js';
+import rules from '../rules/unicorn.ts';
+import type { Linter } from 'eslint';
 
-export default [
+const config: Linter.Config[] = [
   {
     plugins: {
       'unicorn': eslintPluginUnicorn,
@@ -9,3 +10,5 @@ export default [
     rules: rules,
   },
 ];
+
+export default config;

@@ -1,4 +1,6 @@
-export default {
+import type { Linter } from 'eslint';
+
+const rules: Linter.RulesRecord = {
   // ESLint rules - https://eslint.org/docs/latest/rules/
   'curly': 'error',
   'eqeqeq': [
@@ -9,10 +11,10 @@ export default {
     },
   ],
   'no-console': 'error',
-  'no-duplicate-imports': 'error',
   'no-extra-boolean-cast': 'off',
   'no-lonely-if': 'error',
   'no-prototype-builtins': 'off',
   'no-self-compare': 'error',
-  'object-curly-spacing': ['error', 'always'],
 };
+
+export default rules;
