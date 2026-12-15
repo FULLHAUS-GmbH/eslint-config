@@ -48,7 +48,17 @@ const rules: Linter.RulesRecord = {
       ],
     },
     { blankLine: 'always', prev: 'export', next: '*' },
-    { blankLine: 'any', prev: 'export', next: 'export' },
+    {
+      blankLine: 'any',
+      prev: [
+        'case',
+        'export',
+      ],
+      next: [
+        'case',
+        'export',
+      ],
+    },
     {
       blankLine: 'always',
       prev: ['const', 'let', 'var'],
